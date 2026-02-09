@@ -1,0 +1,41 @@
+﻿@page "/segmentos"
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using SistemaEscolar.Site.Data
+@using SistemaEscolar.Site.Data
+@implements IAsyncDisposable
+@inject IDbContextFactory<SistemaEscolar.Site.Data.ApplicationDbContext> DbFactory
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<p>
+    <a href="segmentos/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.Segmento">
+    <PropertyColumn Property="segmento => segmento.AnoLetivoId" />
+    <PropertyColumn Property="segmento => segmento.Nome" />
+    <PropertyColumn Property="segmento => segmento.AutorId" />
+    <PropertyColumn Property="segmento => segmento.CreatedAt" />
+    <PropertyColumn Property="segmento => segmento.UpdatedAt" />
+    <PropertyColumn Property="segmento => segmento.ArquivedAt" />
+
+    <TemplateColumn Context="segmento">
+        <a href="@($"segmentos/edit?id={segmento.Id}")">Edit</a> |
+        <a href="@($"segmentos/details?id={segmento.Id}")">Details</a> |
+        <a href="@($"segmentos/delete?id={segmento.Id}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private ApplicationDbContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}

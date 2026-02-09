@@ -1,0 +1,40 @@
+﻿@page "/admin/linguagens"
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using SistemaEscolar.Site.Data
+@implements IAsyncDisposable
+@inject IDbContextFactory<SistemaEscolar.Site.Data.ApplicationDbContext> DbFactory
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<p>
+    <a href="linguagems/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.Linguagem">
+    <PropertyColumn Property="linguagem => linguagem.Nome" />
+    <PropertyColumn Property="linguagem => linguagem.Codigo" />
+    <PropertyColumn Property="linguagem => linguagem.AutorId" />
+    <PropertyColumn Property="linguagem => linguagem.CreatedAt" />
+    <PropertyColumn Property="linguagem => linguagem.UpdatedAt" />
+    <PropertyColumn Property="linguagem => linguagem.ArquivedAt" />
+
+    <TemplateColumn Context="linguagem">
+        <a href="@($"linguagems/edit?id={linguagem.Id}")">Edit</a> |
+        <a href="@($"linguagems/details?id={linguagem.Id}")">Details</a> |
+        <a href="@($"linguagems/delete?id={linguagem.Id}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private ApplicationDbContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}

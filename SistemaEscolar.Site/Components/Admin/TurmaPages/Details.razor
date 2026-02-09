@@ -1,0 +1,64 @@
+﻿@page "/turmas/details"
+@using Microsoft.EntityFrameworkCore
+@using SistemaEscolar.Site.Data
+@inject IDbContextFactory<SistemaEscolar.Site.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Details</PageTitle>
+
+<h1>Details</h1>
+
+<div>
+    <h2>Turma</h2>
+    <hr />
+    @if (turma is null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else {
+        <dl class="row">
+            <dt class="col-sm-2">SerieId</dt>
+            <dd class="col-sm-10">@turma.SerieId</dd>
+            <dt class="col-sm-2">Nome</dt>
+            <dd class="col-sm-10">@turma.Nome</dd>
+            <dt class="col-sm-2">QuantidadeDeAlunos</dt>
+            <dd class="col-sm-10">@turma.QuantidadeDeAlunos</dd>
+            <dt class="col-sm-2">QuantidadeMinimaDeAlunos</dt>
+            <dd class="col-sm-10">@turma.QuantidadeMinimaDeAlunos</dd>
+            <dt class="col-sm-2">QuantidadeMaximaDeAlunos</dt>
+            <dd class="col-sm-10">@turma.QuantidadeMaximaDeAlunos</dd>
+            <dt class="col-sm-2">QuantidadeDeVagas</dt>
+            <dd class="col-sm-10">@turma.QuantidadeDeVagas</dd>
+            <dt class="col-sm-2">AutorId</dt>
+            <dd class="col-sm-10">@turma.AutorId</dd>
+            <dt class="col-sm-2">CreatedAt</dt>
+            <dd class="col-sm-10">@turma.CreatedAt</dd>
+            <dt class="col-sm-2">UpdatedAt</dt>
+            <dd class="col-sm-10">@turma.UpdatedAt</dd>
+            <dt class="col-sm-2">ArquivedAt</dt>
+            <dd class="col-sm-10">@turma.ArquivedAt</dd>
+        </dl>
+        <div>
+            <a href="@($"/turmas/edit?id={turma.Id}")">Edit</a> |
+            <a href="@($"/turmas")">Back to List</a>
+        </div>
+    }
+</div>
+
+@code {
+    private Turma? turma;
+
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        turma = await context.Turma.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (turma is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+        }
+    }
+}

@@ -1,0 +1,93 @@
+﻿@page "/admin/empresas/create"
+
+@using Microsoft.EntityFrameworkCore
+@using SistemaEscolar.Site.Data
+
+@inject IDbContextFactory<SistemaEscolar.Site.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Create</PageTitle>
+
+<h1>Create</h1>
+
+<h2>Empresa</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="Empresa" OnValidSubmit="AddEmpresa" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert"/>
+            <div class="mb-3">
+                <label for="razaosocial" class="form-label">RazaoSocial:</label> 
+                <InputText id="razaosocial" @bind-Value="Empresa.RazaoSocial" class="form-control" /> 
+                <ValidationMessage For="() => Empresa.RazaoSocial" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="nomefantasia" class="form-label">NomeFantasia:</label> 
+                <InputText id="nomefantasia" @bind-Value="Empresa.NomeFantasia" class="form-control" /> 
+                <ValidationMessage For="() => Empresa.NomeFantasia" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="cnpj" class="form-label">Cnpj:</label> 
+                <InputText id="cnpj" @bind-Value="Empresa.Cnpj" class="form-control" /> 
+                <ValidationMessage For="() => Empresa.Cnpj" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="telefone" class="form-label">Telefone:</label> 
+                <InputText id="telefone" @bind-Value="Empresa.Telefone" class="form-control" /> 
+                <ValidationMessage For="() => Empresa.Telefone" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="email" class="form-label">Email:</label> 
+                <InputText id="email" @bind-Value="Empresa.Email" class="form-control" /> 
+                <ValidationMessage For="() => Empresa.Email" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="fax" class="form-label">Fax:</label> 
+                <InputText id="fax" @bind-Value="Empresa.Fax" class="form-control" /> 
+                <ValidationMessage For="() => Empresa.Fax" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="datadeabertura" class="form-label">DataDeAbertura:</label> 
+                <InputDate id="datadeabertura" @bind-Value="Empresa.DataDeAbertura" class="form-control" /> 
+                <ValidationMessage For="() => Empresa.DataDeAbertura" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="datadeencerramento" class="form-label">DataDeEncerramento:</label> 
+                <InputDate id="datadeencerramento" @bind-Value="Empresa.DataDeEncerramento" class="form-control" /> 
+                <ValidationMessage For="() => Empresa.DataDeEncerramento" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="enderecoid" class="form-label">EnderecoId:</label> 
+                <InputNumber id="enderecoid" @bind-Value="Empresa.EnderecoId" class="form-control" /> 
+                <ValidationMessage For="() => Empresa.EnderecoId" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="autorid" class="form-label">AutorId:</label> 
+                <InputText id="autorid" @bind-Value="Empresa.AutorId" class="form-control" /> 
+                <ValidationMessage For="() => Empresa.AutorId" class="text-danger" /> 
+            </div>
+            <div>
+                <a href="/admin/empresas" class="btn">Back to List</a>
+                <button type="submit" class="btn btn-primary">Create</button>
+            </div>
+        </EditForm>
+    </div>
+</div>
+
+
+@code {
+    [SupplyParameterFromForm]
+    private Empresa Empresa { get; set; } = default!;
+
+    protected override void OnInitialized() => Empresa ??= new();
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddEmpresa()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Empresa.Add(Empresa);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/admin/empresas");
+    }
+}

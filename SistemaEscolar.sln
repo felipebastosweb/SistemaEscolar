@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SistemaEscolar.Site", "SistemaEscolar.Site\SistemaEscolar.Site.csproj", "{618F3750-9320-4EF4-BD8B-1A7566B45395}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SistemaEscolar.Site.Client", "SistemaEscolar.Site.Client\SistemaEscolar.Site.Client.csproj", "{325386BF-05BC-46CE-BD00-D24E06AF8661}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SistemaEscolar", "SistemaEscolar\SistemaEscolar.csproj", "{A8D004A0-EC91-4809-AB67-9CCA86A3CA6C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SistemaEscolar.Shared", "SistemaEscolar.Shared\SistemaEscolar.Shared.csproj", "{842FB82A-DD1E-4F70-A438-1F5311224559}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SistemaEscolar.Escola", "SistemaEscolar.Escola\SistemaEscolar.Escola.csproj", "{4B2C7B9E-1278-4170-877B-5CF6D035623F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SistemaEscolar.AssessoriaPedagogica", "SistemaEscolar.AssessoriaPedagogica\SistemaEscolar.AssessoriaPedagogica.csproj", "{336099E0-9C50-4276-A975-1FA9C046ED3E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{618F3750-9320-4EF4-BD8B-1A7566B45395}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{618F3750-9320-4EF4-BD8B-1A7566B45395}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{618F3750-9320-4EF4-BD8B-1A7566B45395}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{618F3750-9320-4EF4-BD8B-1A7566B45395}.Release|Any CPU.Build.0 = Release|Any CPU
+		{325386BF-05BC-46CE-BD00-D24E06AF8661}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{325386BF-05BC-46CE-BD00-D24E06AF8661}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{325386BF-05BC-46CE-BD00-D24E06AF8661}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{325386BF-05BC-46CE-BD00-D24E06AF8661}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A8D004A0-EC91-4809-AB67-9CCA86A3CA6C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8D004A0-EC91-4809-AB67-9CCA86A3CA6C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8D004A0-EC91-4809-AB67-9CCA86A3CA6C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8D004A0-EC91-4809-AB67-9CCA86A3CA6C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{842FB82A-DD1E-4F70-A438-1F5311224559}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{842FB82A-DD1E-4F70-A438-1F5311224559}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{842FB82A-DD1E-4F70-A438-1F5311224559}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{842FB82A-DD1E-4F70-A438-1F5311224559}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4B2C7B9E-1278-4170-877B-5CF6D035623F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4B2C7B9E-1278-4170-877B-5CF6D035623F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4B2C7B9E-1278-4170-877B-5CF6D035623F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4B2C7B9E-1278-4170-877B-5CF6D035623F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{336099E0-9C50-4276-A975-1FA9C046ED3E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{336099E0-9C50-4276-A975-1FA9C046ED3E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{336099E0-9C50-4276-A975-1FA9C046ED3E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{336099E0-9C50-4276-A975-1FA9C046ED3E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {071AD8A2-B800-4FF1-BF03-9212B98CB275}
+	EndGlobalSection
+EndGlobal

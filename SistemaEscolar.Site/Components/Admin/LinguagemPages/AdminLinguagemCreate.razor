@@ -1,0 +1,56 @@
+﻿@page "/admin/linguagens/create"
+@using Microsoft.EntityFrameworkCore
+@using SistemaEscolar.Site.Data
+@inject IDbContextFactory<SistemaEscolar.Site.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Create</PageTitle>
+
+<h1>Create</h1>
+
+<h2>Linguagem</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="Linguagem" OnValidSubmit="AddLinguagem" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert"/>
+            <div class="mb-3">
+                <label for="nome" class="form-label">Nome:</label> 
+                <InputText id="nome" @bind-Value="Linguagem.Nome" class="form-control" /> 
+                <ValidationMessage For="() => Linguagem.Nome" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="codigo" class="form-label">Codigo:</label> 
+                <InputText id="codigo" @bind-Value="Linguagem.Codigo" class="form-control" /> 
+                <ValidationMessage For="() => Linguagem.Codigo" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="autorid" class="form-label">AutorId:</label> 
+                <InputText id="autorid" @bind-Value="Linguagem.AutorId" class="form-control" /> 
+                <ValidationMessage For="() => Linguagem.AutorId" class="text-danger" /> 
+            </div>
+            <div class="mb-3">
+                <a href="/admin/linguagens" class="btn">Back to List</a>
+                <button type="submit" class="btn btn-primary">Create</button>
+            </div>
+        </EditForm>
+    </div>
+</div>
+
+
+@code {
+    [SupplyParameterFromForm]
+    private Linguagem Linguagem { get; set; } = default!;
+
+    protected override void OnInitialized() => Linguagem ??= new();
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddLinguagem()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Linguagem.Add(Linguagem);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/admin/linguagens");
+    }
+}

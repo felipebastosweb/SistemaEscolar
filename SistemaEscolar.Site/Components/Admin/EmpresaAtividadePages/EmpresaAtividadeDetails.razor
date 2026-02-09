@@ -1,0 +1,60 @@
+﻿@page "/admin/empresaatividades/details"
+
+@using Microsoft.EntityFrameworkCore
+@using SistemaEscolar.Site.Data
+
+@inject IDbContextFactory<SistemaEscolar.Site.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Details</PageTitle>
+
+<h1>Details</h1>
+
+<div>
+    <h2>EmpresaAtividade</h2>
+    <hr />
+    @if (empresaatividade is null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else {
+        <dl class="row">
+            <dt class="col-sm-2">EmpresaId</dt>
+            <dd class="col-sm-10">@empresaatividade.EmpresaId</dd>
+            <dt class="col-sm-2">AtividadeDoNegocioId</dt>
+            <dd class="col-sm-10">@empresaatividade.AtividadeDoNegocioId</dd>
+            <dt class="col-sm-2">Principal</dt>
+            <dd class="col-sm-10">@empresaatividade.Principal</dd>
+            <dt class="col-sm-2">AutorId</dt>
+            <dd class="col-sm-10">@empresaatividade.AutorId</dd>
+            <dt class="col-sm-2">CreatedAt</dt>
+            <dd class="col-sm-10">@empresaatividade.CreatedAt</dd>
+            <dt class="col-sm-2">UpdatedAt</dt>
+            <dd class="col-sm-10">@empresaatividade.UpdatedAt</dd>
+            <dt class="col-sm-2">ArquivedAt</dt>
+            <dd class="col-sm-10">@empresaatividade.ArquivedAt</dd>
+        </dl>
+        <div>
+            <a href="@($"/admin/empresaatividades/edit?id={empresaatividade.Id}")">Edit</a> |
+            <a href="@($"/admin/empresaatividades")">Back to List</a>
+        </div>
+    }
+</div>
+
+@code {
+    private EmpresaAtividade? empresaatividade;
+
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        empresaatividade = await context.EmpresaAtividade.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (empresaatividade is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+        }
+    }
+}

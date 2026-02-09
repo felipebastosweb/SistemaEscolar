@@ -1,0 +1,111 @@
+﻿@page "/admin/regioes/edit"
+
+@using Microsoft.EntityFrameworkCore
+@using SistemaEscolar.Site.Data
+
+@inject IDbContextFactory<SistemaEscolar.Site.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Edit</PageTitle>
+
+<h1>Edit</h1>
+
+<h2>Regiao</h2>
+<hr />
+@if (Regiao is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="Regiao" OnValidSubmit="UpdateRegiao" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert"/>
+                <input type="hidden" name="Regiao.Id" value="@Regiao.Id" />
+                <div class="mb-3">
+                    <label for="nome" class="form-label">Nome:</label>
+                    <InputText id="nome" @bind-Value="Regiao.Nome" class="form-control" />
+                    <ValidationMessage For="() => Regiao.Nome" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="codigo" class="form-label">Codigo:</label>
+                    <InputText id="codigo" @bind-Value="Regiao.Codigo" class="form-control" />
+                    <ValidationMessage For="() => Regiao.Codigo" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="tipo" class="form-label">Tipo:</label>
+                    <InputSelect id="tipo" @bind-Value="Regiao.Tipo" class="form-control">
+                        <option value="@TipoRegiao.Pais">País</option>
+                        <option value="@TipoRegiao.Estado">Uf</option>
+                        <option value="@TipoRegiao.Cidade">Cidade</option>
+                        <option value="@TipoRegiao.Bairro">Bairro</option>
+                    </InputSelect>
+                    <ValidationMessage For="() => Regiao.Tipo" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="regiaopaiid" class="form-label">RegiaoPaiId:</label>
+                    <InputNumber id="regiaopaiid" @bind-Value="Regiao.RegiaoPaiId" class="form-control" />
+                    <ValidationMessage For="() => Regiao.RegiaoPaiId" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <a href="/admin/regioes" class="btn">Back to List</a>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}
+
+
+@code {
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    [SupplyParameterFromForm]
+    private Regiao? Regiao { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        Regiao ??= await context.Regiao.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (Regiao is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateRegiao()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Attach(Regiao!).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!RegiaoExists(Regiao!.Id))
+            {
+                NavigationManager.NavigateTo("notfound");
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/admin/regioes");
+    }
+
+    private bool RegiaoExists(int id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        return context.Regiao.Any(e => e.Id == id);
+    }
+}

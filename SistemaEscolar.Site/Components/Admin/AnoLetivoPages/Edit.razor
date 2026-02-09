@@ -1,0 +1,116 @@
+﻿@page "/anoletivos/edit"
+
+@using Microsoft.EntityFrameworkCore
+@using SistemaEscolar.Site.Data
+
+@inject IDbContextFactory<SistemaEscolar.Site.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Edit</PageTitle>
+
+<h1>Edit</h1>
+
+<h2>AnoLetivo</h2>
+<hr />
+@if (AnoLetivo is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="AnoLetivo" OnValidSubmit="UpdateAnoLetivo" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert"/>
+                <input type="hidden" name="AnoLetivo.Id" value="@AnoLetivo.Id" />
+                <div class="mb-3">
+                    <label for="ano" class="form-label">Ano:</label>
+                    <InputNumber id="ano" @bind-Value="AnoLetivo.Ano" class="form-control" />
+                    <ValidationMessage For="() => AnoLetivo.Ano" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="nome" class="form-label">Nome:</label>
+                    <InputText id="nome" @bind-Value="AnoLetivo.Nome" class="form-control" />
+                    <ValidationMessage For="() => AnoLetivo.Nome" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="datadeinicio" class="form-label">DataDeInicio:</label>
+                    <InputDate id="datadeinicio" @bind-Value="AnoLetivo.DataDeInicio" class="form-control" />
+                    <ValidationMessage For="() => AnoLetivo.DataDeInicio" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="datadeencerramento" class="form-label">DataDeEncerramento:</label>
+                    <InputDate id="datadeencerramento" @bind-Value="AnoLetivo.DataDeEncerramento" class="form-control" />
+                    <ValidationMessage For="() => AnoLetivo.DataDeEncerramento" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="empresaid" class="form-label">EmpresaId:</label>
+                    <InputNumber id="empresaid" @bind-Value="AnoLetivo.EmpresaId" class="form-control" />
+                    <ValidationMessage For="() => AnoLetivo.EmpresaId" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="autorid" class="form-label">AutorId:</label>
+                    <InputText id="autorid" @bind-Value="AnoLetivo.AutorId" class="form-control" />
+                    <ValidationMessage For="() => AnoLetivo.AutorId" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/anoletivos">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    [SupplyParameterFromForm]
+    private AnoLetivo? AnoLetivo { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        AnoLetivo ??= await context.AnoLetivo.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (AnoLetivo is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateAnoLetivo()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Attach(AnoLetivo!).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!AnoLetivoExists(AnoLetivo!.Id))
+            {
+                NavigationManager.NavigateTo("notfound");
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/anoletivos");
+    }
+
+    private bool AnoLetivoExists(int id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        return context.AnoLetivo.Any(e => e.Id == id);
+    }
+}

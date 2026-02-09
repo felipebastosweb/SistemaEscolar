@@ -1,0 +1,58 @@
+﻿@page "/segmentos/create"
+
+@using Microsoft.EntityFrameworkCore
+@using SistemaEscolar.Site.Data
+
+@inject IDbContextFactory<SistemaEscolar.Site.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Create</PageTitle>
+
+<h1>Create</h1>
+
+<h2>Segmento</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="Segmento" OnValidSubmit="AddSegmento" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert"/>
+            <div class="mb-3">
+                <label for="anoletivoid" class="form-label">AnoLetivoId:</label> 
+                <InputNumber id="anoletivoid" @bind-Value="Segmento.AnoLetivoId" class="form-control" /> 
+                <ValidationMessage For="() => Segmento.AnoLetivoId" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="nome" class="form-label">Nome:</label> 
+                <InputText id="nome" @bind-Value="Segmento.Nome" class="form-control" /> 
+                <ValidationMessage For="() => Segmento.Nome" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="autorid" class="form-label">AutorId:</label> 
+                <InputText id="autorid" @bind-Value="Segmento.AutorId" class="form-control" /> 
+                <ValidationMessage For="() => Segmento.AutorId" class="text-danger" /> 
+            </div>
+            <button type="submit" class="btn btn-primary">Create</button>
+        </EditForm>
+    </div>
+</div>
+
+<div>
+    <a href="/segmentos">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private Segmento Segmento { get; set; } = default!;
+
+    protected override void OnInitialized() => Segmento ??= new();
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddSegmento()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Segmento.Add(Segmento);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/segmentos");
+    }
+}
