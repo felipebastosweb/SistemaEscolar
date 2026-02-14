@@ -1,0 +1,81 @@
+﻿@implements IDisposable
+
+@inject NavigationManager NavigationManager
+
+
+<div class="d-flex flex-column h-100 bg-dark text-white p-3 shadow" style="width: 280px; position: fixed;">
+    <div class="d-flex align-items-center gap-3 mb-4 px-2">
+        <div class="bg-primary rounded p-2 text-white">
+            <i class="bi bi-building h4 mb-0"></i>
+        </div>
+        <div>
+            <h5 class="mb-0 fw-bold">EduGestão</h5>
+            <small class="text-secondary">Sistema Escolar</small>
+        </div>
+    </div>
+
+    <nav class="nav nav-pills flex-column mb-auto gap-2">
+        <NavLink class="nav-link text-white d-flex align-items-center gap-3" href="/">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </NavLink>
+        <NavLink class="nav-link text-white d-flex align-items-center gap-3" href="/alunos">
+            <i class="bi bi-journal-text"></i> Alunos
+        </NavLink>
+        <NavLink class="nav-link text-white d-flex align-items-center gap-3" href="/formacao-de-classe">
+            <i class="bi bi-journal-text"></i> Formação de Classe
+        </NavLink>
+        <NavLink class="nav-link text-white d-flex align-items-center gap-3" href="/controle-de-frequencia">
+            <i class="bi bi-journal-text"></i> Frequência
+        </NavLink>
+        <NavLink class="nav-link text-white d-flex align-items-center gap-3" href="/diario-de-classe">
+            <i class="bi bi-journal-text"></i> Diário de Classe
+        </NavLink>
+        <NavLink class="nav-link text-white d-flex align-items-center gap-3" href="/educacao-inclusiva">
+            <i class="bi bi-person-wheelchair"></i> Educação Inclusiva
+        </NavLink>
+        <NavLink class="nav-link text-white d-flex align-items-center gap-3" href="/merenda">
+            <i class="bi bi-egg-fried"></i> Merenda
+        </NavLink>
+        <NavLink class="nav-link text-white d-flex align-items-center gap-3" href="/relatorios">
+            <i class="bi bi-bar-chart-line"></i> Relatórios
+        </NavLink>
+        <NavLink class="nav-link text-white d-flex align-items-center gap-3" href="/configuracoes">
+            <i class="bi bi-gear"></i> Configurações
+        </NavLink>
+    </nav>
+
+    <div class="border-top border-secondary pt-3">
+        <div class="d-flex align-items-center gap-3">
+            <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                <small class="fw-bold text-white">AD</small>
+            </div>
+            <div class="overflow-hidden">
+                <p class="mb-0 small fw-bold text-truncate">Administrador</p>
+                <p class="mb-0 small text-secondary text-truncate">admin@escola.edu.br</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@code {
+    private string? currentUrl;
+
+    protected override void OnInitialized()
+    {
+        currentUrl = NavigationManager.ToBaseRelativePath(NavigationManager.Uri);
+        NavigationManager.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        currentUrl = NavigationManager.ToBaseRelativePath(e.Location);
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        NavigationManager.LocationChanged -= OnLocationChanged;
+    }
+}
+

@@ -1,0 +1,20 @@
+﻿@inherits LayoutComponentBase
+
+<div class="container-fluid p-0 d-flex">
+    <aside>
+        <NavMenu />
+    </aside>
+
+    <main class="flex-grow-1" style="margin-left: 280px; background-color: #f8f9fa; min-height: 100vh;">
+        <div class="p-5">
+            @Body
+        </div>
+    </main>
+</div>
+
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>

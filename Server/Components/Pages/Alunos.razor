@@ -1,0 +1,122 @@
+﻿@page "/alunos"
+
+@rendermode InteractiveServer
+
+@using Server.Components.Modals
+
+<div class="container animate-fade-in" style="background-color: #f8f9fa;">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 animate-fade-in">
+        <div>
+            <h1 class="h3 fw-bold text-dark mb-1">Gestão de Alunos</h1>
+            <p class="text-muted mb-0">Matrículas, transferências e dados do EducaCenso</p>
+        </div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3">
+                <i class="bi bi-download"></i> Exportar
+            </button>
+            <button @onclick="OpenMatricula" class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3">
+                <i class="bi bi-clipboard-check"></i> Matricular Aluno
+            </button>
+            <button @onclick="OpenCadastroAluno" class="btn btn-primary btn-sm d-flex align-items-center gap-2 px-3">
+                <i class="bi bi-plus-lg"></i> Novo Aluno
+            </button>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-3 animate-fade-in">
+        <div class="card-header bg-white border-0 p-4 pb-0">
+            <div class="d-flex gap-2 align-items-center">
+                <div class="input-group" style="max-width: 350px;">
+                    <span class="input-group-text bg-light border-end-0 text-muted">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" class="form-control border-start-0 bg-light ps-0" placeholder="Buscar por nome ou turma...">
+                </div>
+                <button class="btn btn-outline-secondary d-flex align-items-center gap-2">
+                    <i class="bi bi-filter"></i> Filtros
+                </button>
+            </div>
+        </div>
+
+        <div class="card-body p-0 mt-3">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light text-muted small fw-bold text-uppercase">
+                        <tr>
+                            <th class="ps-4 py-3 border-0">Nome do Aluno</th>
+                            <th class="py-3 border-0">Data Nasc.</th>
+                            <th class="py-3 border-0">Turma</th>
+                            <th class="py-3 border-0">ID INEP</th>
+                            <th class="py-3 border-0">Situação</th>
+                            <th class="py-3 border-0">Inclusão</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var aluno in alunos)
+                        {
+                            <tr>
+                                <td class="ps-4 py-3">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="avatar-initials bg-primary bg-opacity-10 text-primary">
+                                            @aluno.Iniciais
+                                        </div>
+                                        <span class="fw-semibold text-dark">@aluno.Nome</span>
+                                    </div>
+                                </td>
+                                <td class="text-muted">@aluno.DataNasc</td>
+                                <td>@aluno.Turma</td>
+                                <td><code class="small text-muted">@aluno.Inep</code></td>
+                                <td>
+                                    <span class="badge rounded-pill @(aluno.Situacao == "Ativo" ? "bg-primary" : "bg-secondary") px-2 py-1">
+                                        @aluno.Situacao
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(aluno.Inclusao))
+                                    {
+                                        <span class="badge rounded-pill badge-inclusive px-2 py-1 text-info fw-medium">
+                                            <i class="bi bi-accessibility me-1"></i> @aluno.Inclusao
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">—</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<AlunoMatriculaModal IsVisible="isModalNovaMatriculaVisible" OnClose="CloseMatriculaModal" />
+
+<AlunoCadastroModal IsVisible="isModalNovoAlunoVisible" OnClose="CloseNovoAlunoModal" />
+
+@code {
+    private List<Aluno> alunos = new()
+    {
+        new Aluno("Ana Clara Silva", "AC", "15/03/2017", "1º Ano A", "12345678", "Ativo", ""),
+        new Aluno("Pedro Henrique Santos", "PH", "22/07/2016", "2º Ano B", "12345679", "Ativo", "TEA"),
+        new Aluno("Maria Eduarda Oliveira", "ME", "10/11/2018", "Pré II", "12345680", "Ativo", ""),
+        new Aluno("Lucas Gabriel Costa", "LG", "05/01/2015", "3º Ano A", "12345681", "Ativo", "Baixa Visão"),
+        new Aluno("Sophia Almeida", "SA", "28/09/2017", "1º Ano B", "12345682", "Transferido", ""),
+        new Aluno("Davi Luiz Ferreira", "DL", "14/05/2016", "2º Ano A", "12345683", "Ativo", ""),
+        new Aluno("Isabella Rodrigues", "IR", "03/12/2018", "Pré I", "12345684", "Ativo", "TDAH"),
+        new Aluno("Enzo Miguel Lima", "EM", "19/08/2015", "3º Ano B", "12345685", "Ativo", "")
+    };
+
+    public record Aluno(string Nome, string Iniciais, string DataNasc, string Turma, string Inep, string Situacao, string Inclusao);
+
+    private bool isModalNovaMatriculaVisible = false;
+    private bool isModalNovoAlunoVisible = false;
+
+    private void OpenMatricula() => isModalNovaMatriculaVisible = true;
+    private void CloseMatriculaModal() => isModalNovaMatriculaVisible = false;
+
+    private void OpenCadastroAluno() => isModalNovoAlunoVisible = true;
+    private void CloseNovoAlunoModal() => isModalNovoAlunoVisible = false;
+}

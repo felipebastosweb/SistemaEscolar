@@ -1,0 +1,143 @@
+﻿@page "/pareceres-pedagogicos"
+@inject NavigationManager Nav
+
+<style>
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .student-card {
+        background-color: #fff;
+        border-radius: 12px;
+        border: 1px solid #e9ecef;
+    }
+
+    .avatar-container {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: rgba(13, 110, 253, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #0d6efd;
+    }
+
+    .report-card {
+        background-color: #fff;
+        border-radius: 12px;
+        border: 1px solid #e9ecef;
+        transition: box-shadow 0.2s;
+    }
+
+        .report-card:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+    .badge-pending {
+        background-color: #f8f9fa;
+        color: #6c757d;
+        border: 1px solid #dee2e6;
+        font-weight: 600;
+        font-size: 0.7rem;
+    }
+</style>
+
+<div class="container py-4">
+    <div class="d-flex align-items-center gap-3 mb-4 animate-fade-in">
+        <button class="btn btn-outline-secondary border-0 rounded-circle p-2" @onclick="Voltar">
+            <i class="bi bi-arrow-left fs-5"></i>
+        </button>
+        <div>
+            <h1 class="h3 fw-bold mb-0">Pareceres Pedagógicos</h1>
+            <p class="text-muted small mb-0">Ano Letivo 2025 — 1º Ano A — Português</p>
+        </div>
+    </div>
+
+    <div class="student-card p-3 mb-4 shadow-sm animate-fade-in">
+        <div class="d-flex align-items-center gap-3">
+            <div class="avatar-container">
+                <i class="bi bi-person-fill fs-5"></i>
+            </div>
+            <div>
+                <h5 class="fw-bold mb-0" style="font-size: 1.1rem;">Ana Clara Silva</h5>
+                <p class="text-muted small mb-0">1º Ano A • Português • Ano Letivo 2025</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex flex-column gap-3">
+        @foreach (var item in listaPareceres)
+        {
+            <div class="report-card p-4 animate-fade-in shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-file-earmark-text text-primary fs-5"></i>
+                        <h6 class="fw-bold mb-0">@item.Titulo</h6>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge badge-pending px-2 py-1">@item.Status</span>
+                        <button class="btn btn-outline-dark btn-sm px-3 d-flex align-items-center gap-2"
+                                @onclick="() => Editar(item.Titulo)">
+                            <i class="bi bi-pencil-square"></i> Editar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <p class="text-muted small mb-0" style="white-space: pre-wrap;">
+                        @(string.IsNullOrEmpty(item.Conteudo)
+                                            ? "Nenhum parecer registrado ainda. Clique em Editar para adicionar."
+                                            : item.Conteudo)
+                </p>
+            </div>
+        </div>
+                }
+    </div>
+</div>
+
+@code {
+    private void Voltar() => Nav.NavigateTo("/diario-classe");
+
+    private void Editar(string titulo)
+    {
+        // Lógica para abrir modal de edição ou navegar
+        Console.WriteLine($"Editando: {titulo}");
+    }
+
+    private List<ParecerItem> listaPareceres = new()
+    {
+        new("Parecer Inicial", "Pendente", ""),
+        new("Parecer da 1ª Unidade", "Pendente", ""),
+        new("Parecer da 2ª Unidade", "Pendente", ""),
+        new("Parecer da 3ª Unidade", "Pendente", ""),
+        new("Parecer Final", "Pendente", "")
+    };
+
+    public class ParecerItem
+    {
+        public string Titulo { get; set; }
+        public string Status { get; set; }
+        public string Conteudo { get; set; }
+
+        public ParecerItem(string t, string s, string c)
+        {
+            Titulo = t;
+            Status = s;
+            Conteudo = c;
+        }
+    }
+}

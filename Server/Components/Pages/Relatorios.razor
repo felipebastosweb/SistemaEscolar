@@ -1,0 +1,125 @@
+﻿@page "/relatorios"
+
+<style>
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .report-card {
+        transition: all 0.3s ease;
+        border: 1px solid #e9ecef;
+        cursor: pointer;
+        height: 100%;
+    }
+
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+            border-color: var(--bs-primary-border-subtle);
+        }
+
+    .icon-container {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background-color: rgba(13, 110, 253, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s;
+    }
+
+    .report-card:hover .icon-container {
+        background-color: rgba(13, 110, 253, 0.2);
+    }
+
+    .format-badge {
+        font-size: 0.75rem;
+        color: #6c757d;
+    }
+</style>
+
+<div class="container py-4">
+    <div class="mb-5 animate-fade-in">
+        <h1 class="h3 fw-bold text-dark mb-1">Relatórios</h1>
+        <p class="text-muted">Gere relatórios compatíveis com EducaCenso e Sistema Presença</p>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var report in ListaRelatorios)
+        {
+            <div class="col-12 col-md-6 col-lg-4 animate-fade-in">
+                <div class="card report-card shadow-sm" @onclick="() => IniciarDownload(report.Titulo)">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-start gap-3 mb-3">
+                            <div class="icon-container">
+                                <i class="bi @report.Icone text-primary fs-5"></i>
+                            </div>
+                            <h5 class="card-title h6 fw-bold mb-0 mt-2">@report.Titulo</h5>
+                        </div>
+
+                        <p class="card-text text-muted small mb-4">
+                            @report.Descricao
+                        </p>
+
+                        <div class="d-flex align-items-center justify-content-between mt-auto">
+                            <span class="format-badge">Formato: @report.Formato</span>
+                            <button class="btn btn-outline-dark btn-sm d-flex align-items-center gap-2 px-3"
+                                    @onclick:stopPropagation="true"
+                                    @onclick="() => IniciarDownload(report.Titulo)">
+                                <i class="bi bi-download"></i> Gerar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    // Lista de relatórios definida programaticamente
+    private List<ReportItem> ListaRelatorios = new()
+    {
+        new("EducaCenso — Censo Escolar", "Exportar dados no formato exigido pelo INEP para o Censo Escolar", "CSV/XML", "bi-file-earmark-bar-graph"),
+        new("Sistema Presença", "Relatório de frequência no formato do programa Presença/MEC", "PDF", "bi-calendar-check"),
+        new("Relatório de Matrículas", "Lista completa de alunos matriculados por turma e nível", "PDF/Excel", "bi-people"),
+        new("Educação Inclusiva", "Dados de alunos PcD, AEE e PEI para envio ao MEC", "PDF", "bi-universal-access"),
+        new("Diário de Classe", "Espelho do diário de classe para impressão e arquivo", "PDF", "bi-journal-text"),
+        new("Boletim Escolar", "Boletins individuais ou por turma com rendimento", "PDF", "bi-card-checklist")
+    };
+
+    private void IniciarDownload(string nomeRelatorio)
+    {
+        // Aqui entraria a lógica de backend para geração do arquivo
+        Console.WriteLine($"Gerando relatório: {nomeRelatorio}");
+    }
+
+    public class ReportItem
+    {
+        public string Titulo { get; set; }
+        public string Descricao { get; set; }
+        public string Formato { get; set; }
+        public string Icone { get; set; }
+
+        public ReportItem(string titulo, string descricao, string formato, string icone)
+        {
+            Titulo = titulo;
+            Descricao = descricao;
+            Formato = formato;
+            Icone = icone;
+        }
+    }
+}

@@ -1,0 +1,163 @@
+﻿@page "/diario-de-classe"
+
+<style>
+    /* Animação de entrada */
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Estilização customizada para simular Shadcn/UI com Bootstrap */
+    .bg-soft-success {
+        background-color: rgba(25, 135, 84, 0.1);
+        color: #198754;
+        border: 1px solid rgba(25, 135, 84, 0.2);
+    }
+
+    .form-select-custom {
+        border-color: #dee2e6;
+        font-size: 0.875rem;
+        height: 40px;
+        min-width: 180px;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 0, 0, 0.02) !important;
+    }
+
+    .btn-save {
+        background-color: #000;
+        color: #fff;
+        border: none;
+    }
+
+        .btn-save:hover {
+            background-color: #222;
+            color: #fff;
+        }
+</style>
+
+<div class="container py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 animate-fade-in">
+        <div>
+            <h1 class="h3 fw-bold mb-1">Diário de Classe</h1>
+            <p class="text-muted mb-0">Registro de conteúdos, notas e observações pedagógicas</p>
+        </div>
+        <button class="btn btn-save d-flex align-items-center gap-2 px-3">
+            <i class="bi bi-floppy"></i> Salvar Registros
+        </button>
+    </div>
+
+    <div class="d-flex gap-3 mb-4 animate-fade-in">
+        <select class="form-select form-select-custom shadow-sm" @bind="selectedTurma">
+            <option value="1A">1º Ano A</option>
+            <option value="1B">1º Ano B</option>
+            <option value="2A">2º Ano A</option>
+        </select>
+
+        <select class="form-select form-select-custom shadow-sm" @bind="selectedMateria">
+            <option value="Português">Português</option>
+            <option value="Matemática">Matemática</option>
+            <option value="História">História</option>
+        </select>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-3 animate-fade-in">
+        <div class="card-header bg-white border-0 p-4 pb-0">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-book text-primary"></i>
+                    @selectedTurma — @selectedMateria
+                </h5>
+                <span class="badge bg-secondary bg-opacity-10 text-dark border-0 rounded-pill px-3 py-2">
+                    1º Bimestre
+                </span>
+            </div>
+        </div>
+
+        <div class="card-body p-0 mt-3">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light text-muted small fw-bold text-uppercase">
+                        <tr>
+                            <th class="ps-4 py-3 border-0">Aluno</th>
+                            <th class="text-center py-3 border-0">AV1</th>
+                            <th class="text-center py-3 border-0">AV2</th>
+                            <th class="text-center py-3 border-0">Trab.</th>
+                            <th class="text-center py-3 border-0">Média</th>
+                            <th class="text-center py-3 border-0">Situação</th>
+                            <th class="text-center py-3 border-0 pe-4">Parecer</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var nota in notasAlunos)
+                        {
+                            <tr>
+                                <td class="ps-4 py-3 fw-semibold text-dark">@nota.Nome</td>
+                                <td class="text-center">@nota.AV1.ToString("F1")</td>
+                                <td class="text-center">@nota.AV2.ToString("F1")</td>
+                                <td class="text-center">@nota.Trabalho.ToString("F1")</td>
+                                <td class="text-center fw-bold">@nota.Media.ToString("F1")</td>
+                                <td class="text-center">
+                                    <span class="badge rounded-pill bg-soft-success px-3 py-2 fw-semibold">
+                                        @nota.Situacao
+                                    </span>
+                                </td>
+                                <td class="text-center pe-4">
+                                    <a href="/pareceres-pedagogicos" class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 mx-auto">
+                                        <i class="bi bi-file-earmark-text"></i> Parecer
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string selectedTurma = "1º Ano A";
+    private string selectedMateria = "Português";
+
+    private List<AlunoNota> notasAlunos = new()
+    {
+        new AlunoNota("Ana Clara Silva", 8.0, 8.0, 9.0),
+        new AlunoNota("Pedro Henrique Santos", 8.0, 7.0, 7.0),
+        new AlunoNota("Maria Eduarda Oliveira", 9.0, 7.0, 8.0),
+        new AlunoNota("Lucas Gabriel Costa", 9.0, 7.0, 10.0),
+        new AlunoNota("Sophia Almeida", 10.0, 9.0, 8.0),
+        new AlunoNota("Davi Luiz Ferreira", 9.0, 6.0, 8.0)
+    };
+
+    public class AlunoNota
+    {
+        public string Nome { get; set; }
+        public double AV1 { get; set; }
+        public double AV2 { get; set; }
+        public double Trabalho { get; set; }
+        public double Media => (AV1 + AV2 + Trabalho) / 3;
+        public string Situacao => Media >= 7.0 ? "Aprovado" : "Recuperação";
+
+        public AlunoNota(string nome, double av1, double av2, double trabalho)
+        {
+            Nome = nome;
+            AV1 = av1;
+            AV2 = av2;
+            Trabalho = trabalho;
+        }
+    }
+}
+

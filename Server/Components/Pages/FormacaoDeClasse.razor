@@ -1,0 +1,269 @@
+﻿@page "/formacao-de-classe"
+
+<style>
+    /* Animação de entrada */
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Estilização das abas (Segmented Control) */
+    .nav-pills-custom {
+        background-color: #f1f3f5;
+        padding: 4px;
+        border-radius: 8px;
+    }
+
+        .nav-pills-custom .nav-link {
+            color: #6c757d;
+            font-weight: 500;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            padding: 6px 12px;
+            transition: all 0.2s;
+        }
+
+            .nav-pills-custom .nav-link.active {
+                background-color: white;
+                color: #000;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            }
+
+    /* Cores suaves para os cards de estatísticas */
+    .bg-soft-primary {
+        background-color: rgba(13, 110, 253, 0.05);
+        border: 1px solid rgba(13, 110, 253, 0.15);
+    }
+
+    .bg-soft-info {
+        background-color: rgba(13, 202, 240, 0.05);
+        border: 1px solid rgba(13, 202, 240, 0.15);
+    }
+
+    .bg-soft-warning {
+        background-color: rgba(255, 193, 7, 0.05);
+        border: 1px solid rgba(255, 193, 7, 0.15);
+    }
+
+    .bg-soft-success {
+        background-color: rgba(25, 135, 84, 0.05);
+        border: 1px solid rgba(25, 135, 84, 0.15);
+    }
+
+    .icon-box {
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .progress {
+        height: 8px;
+        border-radius: 10px;
+    }
+</style>
+
+<div class="container py-4 animate-fade-in" style="max-width: 1200px;">
+    <div class="mb-4">
+        <h1 class="h3 fw-bold mb-1">Formação de Classe</h1>
+        <p class="text-muted">Formação de classes e enturmação — Ano Letivo 2025</p>
+    </div>
+
+    <ul class="nav nav-pills nav-pills-custom mb-4 w-100 d-flex" id="pills-tab" role="tablist">
+        <li class="nav-item flex-fill text-center">
+            <button class="nav-link active w-100 d-flex align-items-center justify-content-center gap-2" @onclick='() => SetTab("dashboard")'>
+                <i class="bi bi-bar-chart-fill small"></i> Dashboard
+            </button>
+        </li>
+        <li class="nav-item flex-fill text-center">
+            <button class="nav-link w-100 d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-calendar-event small"></i> Ano Letivo
+            </button>
+        </li>
+        <li class="nav-item flex-fill text-center">
+            <button class="nav-link w-100 d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-layers small"></i> Segmentos
+            </button>
+        </li>
+        <li class="nav-item flex-fill text-center">
+            <button class="nav-link w-100 d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-mortarboard small"></i> Séries
+            </button>
+        </li>
+        <li class="nav-item flex-fill text-center">
+            <button class="nav-link w-100 d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-buildings small"></i> Turmas
+            </button>
+        </li>
+    </ul>
+
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="p-3 rounded-3 bg-soft-primary d-flex justify-content-between align-items-start">
+                <div>
+                    <p class="small text-muted mb-0 fw-medium">Total de Turmas</p>
+                    <h2 class="fw-bold mb-0">16</h2>
+                    <small class="text-muted">em 3 segmentos</small>
+                </div>
+                <div class="icon-box bg-primary bg-opacity-10 text-primary">
+                    <i class="bi bi-buildings fs-5"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="p-3 rounded-3 bg-soft-info d-flex justify-content-between align-items-start">
+                <div>
+                    <p class="small text-muted mb-0 fw-medium">Total de Alunos</p>
+                    <h2 class="fw-bold mb-0">446</h2>
+                    <small class="text-muted">de 490 vagas</small>
+                </div>
+                <div class="icon-box bg-info bg-opacity-10 text-info">
+                    <i class="bi bi-people fs-5"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="p-3 rounded-3 bg-soft-warning d-flex justify-content-between align-items-start">
+                <div>
+                    <p class="small text-muted mb-0 fw-medium">Ocupação Média</p>
+                    <h2 class="fw-bold mb-0">91%</h2>
+                    <small class="text-muted">das vagas preenchidas</small>
+                </div>
+                <div class="icon-box bg-warning bg-opacity-10 text-warning">
+                    <i class="bi bi-graph-up-arrow fs-5"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="p-3 rounded-3 bg-soft-success d-flex justify-content-between align-items-start">
+                <div>
+                    <p class="small text-muted mb-0 fw-medium">Professores</p>
+                    <h2 class="fw-bold mb-0">16</h2>
+                    <small class="text-muted">regentes vinculados</small>
+                </div>
+                <div class="icon-box bg-success bg-opacity-10 text-success">
+                    <i class="bi bi-person-check fs-5"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        @foreach (var seg in Segmentos)
+        {
+            <div class="col-12 col-md-4">
+                <div class="card border shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <h5 class="fw-bold mb-0">@seg.Sigla</h5>
+                            <span class="badge text-dark border fw-normal">@seg.FaixaEtaria</span>
+                        </div>
+                        <p class="small text-muted mb-4">@seg.NomeCompleto</p>
+
+                        <div class="row text-center mb-4">
+                            <div class="col">
+                                <h4 class="fw-bold mb-0">@seg.Series</h4>
+                                <small class="text-muted">Séries</small>
+                            </div>
+                            <div class="col">
+                                <h4 class="fw-bold mb-0">@seg.Turmas</h4>
+                                <small class="text-muted">Turmas</small>
+                            </div>
+                            <div class="col">
+                                <h4 class="fw-bold mb-0">@seg.Alunos</h4>
+                                <small class="text-muted">Alunos</small>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="text-muted">Ocupação</span>
+                            <span class="fw-bold @(seg.Ocupacao >= 90 ? "text-warning" : "text-primary")">@seg.Ocupacao%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar @(seg.Ocupacao >= 90 ? "bg-warning" : "bg-primary")" role="progressbar" style="width: @seg.Ocupacao%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="card border shadow-sm mb-4">
+        <div class="card-header bg-white border-0 p-4 pb-0">
+            <h5 class="fw-bold">Distribuição por Turno</h5>
+        </div>
+        <div class="card-body p-4">
+            <div class="row g-5">
+                <div class="col-12 col-lg-6">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="fw-bold mb-0">Manhã</h6>
+                        <span class="badge bg-secondary bg-opacity-10 text-dark border-0 rounded-pill px-3">9 turmas · 258 alunos</span>
+                    </div>
+                    <div class="list-group list-group-flush small">
+                        @foreach (var t in TurmasManha)
+                        {
+                            <div class="list-group-item d-flex justify-content-between px-0 py-2 border-bottom-0 border-top">
+                                <span>@t.Nome</span>
+                                <span class="text-muted">@t.Vagas</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="fw-bold mb-0">Tarde</h6>
+                        <span class="badge bg-secondary bg-opacity-10 text-dark border-0 rounded-pill px-3">7 turmas · 188 alunos</span>
+                    </div>
+                    <div class="list-group list-group-flush small">
+                        @foreach (var t in TurmasTarde)
+                        {
+                            <div class="list-group-item d-flex justify-content-between px-0 py-2 border-bottom-0 border-top">
+                                <span>@t.Nome</span>
+                                <span class="text-muted">@t.Vagas</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string activeTab = "dashboard";
+    private void SetTab(string tab) => activeTab = tab;
+
+    public record Segmento(string Sigla, string NomeCompleto, string FaixaEtaria, int Series, int Turmas, int Alunos, int Ocupacao);
+    public record TurmaItem(string Nome, string Vagas);
+
+    private List<Segmento> Segmentos = new() {
+        new("EI", "Educação Infantil", "4 a 5 anos", 2, 4, 92, 92),
+        new("EF-AI", "Ensino Fundamental – Anos Iniciais", "6 a 10 anos", 5, 10, 296, 93),
+        new("EF-AF", "Ensino Fundamental – Anos Finais", "11 a 14 anos", 4, 2, 58, 83)
+    };
+
+    private List<TurmaItem> TurmasManha = new() {
+        new("Pré I - A", "22/25"), new("Pré II - A", "24/25"), new("1º Ano A", "30/32"),
+        new("2º Ano A", "31/32"), new("3º Ano A", "30/32"), new("4º Ano A", "32/32"),
+        new("5º Ano A", "31/32"), new("6º Ano A", "30/35"), new("7º Ano A", "28/35")
+    };
+
+    private List<TurmaItem> TurmasTarde = new() {
+        new("Pré I - B", "24/25"), new("Pré II - B", "22/25"), new("1º Ano B", "28/32"),
+        new("2º Ano B", "29/32"), new("3º Ano B", "27/32"), new("4º Ano B", "30/32"),
+        new("5º Ano B", "28/32")
+    };
+}

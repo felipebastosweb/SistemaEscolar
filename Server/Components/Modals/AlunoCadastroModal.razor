@@ -1,0 +1,135 @@
+﻿@if (IsVisible)
+{
+    <div class="modal fade show d-block" tabindex="-1" role="dialog" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content shadow-lg border-0">
+
+                <div class="modal-header border-bottom-0">
+                    <h5 class="modal-title fw-bold">Cadastro de Aluno</h5>
+                    <button type="button" class="btn-close" @onclick="Close"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <ul class="nav nav-pills nav-fill bg-light p-1 rounded-3 mb-4" role="tablist">
+                        <li class="nav-item">
+                            <button class="nav-link @(ActiveTab == "pessoal" ? "active shadow-sm bg-white text-dark" : "text-muted") d-flex align-items-center justify-content-center gap-2 py-2"
+                                    @onclick='() => ActiveTab = "pessoal"'>
+                                <i class="bi bi-person"></i> Pessoal
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link @(ActiveTab == "endereco" ? "active shadow-sm bg-white text-dark" : "text-muted") d-flex align-items-center justify-content-center gap-2 py-2"
+                                    @onclick='() => ActiveTab = "endereco"'>
+                                <i class="bi bi-geo-alt"></i> Endereço
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link @(ActiveTab == "responsavel" ? "active shadow-sm bg-white text-dark" : "text-muted") d-flex align-items-center justify-content-center gap-2 py-2"
+                                    @onclick='() => ActiveTab = "responsavel"'>
+                                <i class="bi bi-people"></i> Responsável
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link @(ActiveTab == "saude" ? "active shadow-sm bg-white text-dark" : "text-muted") d-flex align-items-center justify-content-center gap-2 py-2"
+                                    @onclick='() => ActiveTab = "saude"'>
+                                <i class="bi bi-heart"></i> Saúde
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link @(ActiveTab == "inclusao" ? "active shadow-sm bg-white text-dark" : "text-muted") d-flex align-items-center justify-content-center gap-2 py-2"
+                                    @onclick='() => ActiveTab = "inclusao"'>
+                                <i class="bi bi-universal-access"></i> Inclusão
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        @if (ActiveTab == "pessoal")
+                        {
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label small fw-bold">Nome Completo *</label>
+                                    <input type="text" class="form-control form-control-sm" placeholder="Nome completo do aluno" @bind="aluno.Nome">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">Nome Social</label>
+                                    <input type="text" class="form-control form-control-sm" placeholder="Nome social" @bind="aluno.NomeSocial">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">Data de Nascimento *</label>
+                                    <input type="date" class="form-control form-control-sm" @bind="aluno.DataNascimento">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">CPF</label>
+                                    <input type="text" class="form-control form-control-sm" placeholder="000.000.000-00" @bind="aluno.CPF">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">NIS</label>
+                                    <input type="text" class="form-control form-control-sm" placeholder="00000000000" @bind="aluno.NIS">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">Sexo *</label>
+                                    <select class="form-select form-select-sm" @bind="aluno.Sexo">
+                                        <option value="">Selecione</option>
+                                        <option value="M">Masculino</option>
+                                        <option value="F">Feminino</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">Cor/Raça *</label>
+                                    <select class="form-select form-select-sm" @bind="aluno.Raca">
+                                        <option value="">Selecione</option>
+                                        <option value="1">Branca</option>
+                                        <option value="2">Preta</option>
+                                        <option value="3">Parda</option>
+                                    </select>
+                                </div>
+                            </div>
+                        }
+                        else if (ActiveTab == "endereco")
+                        {
+                            <div class="p-3 text-center text-muted">Campos de Endereço...</div>
+                        }
+                        else
+                        {
+                            <div class="p-3 text-center text-muted">Conteúdo da aba @ActiveTab...</div>
+                        }
+                    </div>
+                </div>
+
+                <div class="modal-footer border-top p-4 d-flex justify-content-between">
+                    <button type="button" class="btn btn-outline-secondary px-4" @onclick="Close">Cancelar</button>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-primary px-4" @onclick="HandleSubmit">Próximo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public bool IsVisible { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private string ActiveTab = "pessoal";
+    private AlunoModel aluno = new AlunoModel();
+
+    private void Close() => OnClose.InvokeAsync();
+
+    private void HandleSubmit()
+    {
+        // Lógica para salvar ou avançar aba
+    }
+
+    public class AlunoModel
+    {
+        public string Nome { get; set; } = string.Empty;
+        public string NomeSocial { get; set; } = string.Empty;
+        public DateTime? DataNascimento { get; set; }
+        public string CPF { get; set; } = string.Empty;
+        public string NIS { get; set; } = string.Empty;
+        public string Sexo { get; set; } = string.Empty;
+        public string Raca { get; set; } = string.Empty;
+    }
+}

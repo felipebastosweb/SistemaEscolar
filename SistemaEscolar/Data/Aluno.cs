@@ -1,6 +1,6 @@
-namespace SistemaEscolar.Data;
+namespace SistemaEscolar.Site.Data;
 
-public class Aluno
+public partial class Aluno
 {
     public int Id { get; set; } // ID no SQLite
     public Guid RemoteId { get; set; } // ID no Servidor

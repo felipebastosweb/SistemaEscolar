@@ -1,0 +1,195 @@
+﻿@page "/educacao-inclusiva"
+
+<style>
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Cores customizadas para o tema Inclusivo (Roxo/Indigo) */
+    .bg-inclusive-light {
+        background-color: rgba(99, 102, 241, 0.1);
+    }
+
+    .text-inclusive {
+        color: #6366f1;
+    }
+
+    .border-inclusive {
+        border-color: rgba(99, 102, 241, 0.2);
+    }
+
+    /* Estilização dos Cards */
+    .stat-card {
+        padding: 1.25rem;
+        border-radius: 12px;
+        border: 1px solid #e9ecef;
+    }
+
+    .student-card {
+        transition: all 0.2s ease;
+        border: 1px solid #e9ecef;
+    }
+
+        .student-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: #dee2e6;
+        }
+
+    .icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .badge-custom {
+        font-weight: 600;
+        font-size: 0.75rem;
+        padding: 5px 12px;
+        border-radius: 50px;
+    }
+
+    .progress {
+        height: 8px;
+        background-color: #e9ecef;
+    }
+</style>
+
+<div class="container py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 animate-fade-in">
+        <div>
+            <h1 class="h3 fw-bold mb-1">Educação Inclusiva</h1>
+            <p class="text-muted mb-0">Gestão de AEE, PEI e acompanhamento de alunos com necessidades especiais</p>
+        </div>
+        <button class="btn btn-primary d-flex align-items-center gap-2 px-3 shadow-sm">
+            <i class="bi bi-plus-lg"></i> Novo Registro
+        </button>
+    </div>
+
+    <div class="row g-3 mb-4 animate-fade-in">
+        <div class="col-6 col-md-3">
+            <div class="stat-card bg-inclusive-light border-inclusive">
+                <h3 class="fw-bold mb-0">47</h3>
+                <small class="text-muted fw-medium">Alunos PcD</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card bg-info bg-opacity-10 border-info border-opacity-20">
+                <h3 class="fw-bold mb-0 text-info">38</h3>
+                <small class="text-muted fw-medium">Com AEE ativo</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card bg-success bg-opacity-10 border-success border-opacity-20">
+                <h3 class="fw-bold mb-0 text-success">42</h3>
+                <small class="text-muted fw-medium">Laudos cadastrados</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card bg-warning bg-opacity-10 border-warning border-opacity-20">
+                <h3 class="fw-bold mb-0 text-warning">12</h3>
+                <small class="text-muted fw-medium">PEIs pendentes</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex flex-column gap-3">
+        @foreach (var aluno in alunos)
+        {
+            <div class="card student-card rounded-3 animate-fade-in">
+                <div class="card-body p-4">
+                    <div class="row align-items-start">
+                        <div class="col-md-8 d-flex gap-3">
+                            <div class="icon-box bg-inclusive-light">
+                                <i class="bi @aluno.Icone fs-4 text-inclusive"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-1">@aluno.Nome</h5>
+                                <p class="text-muted small mb-2">@aluno.Turma — @aluno.Diagnostico</p>
+
+                                <div class="d-flex flex-wrap gap-2">
+                                    @if (aluno.AEEAtivo)
+                                    {
+                                        <span class="badge badge-custom bg-info bg-opacity-10 text-info border border-info border-opacity-25">AEE Ativo</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-custom bg-light text-muted border">Sem AEE</span>
+                                    }
+
+                                    @if (aluno.LaudoEntregue)
+                                    {
+                                        <span class="badge badge-custom bg-success bg-opacity-10 text-success border border-success border-opacity-25">Laudo ✓</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-custom bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25">Laudo Pendente</span>
+                                    }
+
+                                    @if (!string.IsNullOrEmpty(aluno.ProfissionalApoio))
+                                    {
+                                        <span class="badge badge-custom bg-secondary bg-opacity-10 text-dark border-0">
+                                            <i class="bi bi-people-fill me-1"></i> @aluno.ProfissionalApoio
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                            <small class="text-muted d-block mb-1">Progresso PEI</small>
+                            <div class="progress rounded-pill mb-1">
+                                <div class="progress-bar bg-primary" role="progressbar"
+                                     style="width: @(aluno.ProgressoPEI)%"
+                                     aria-valuenow="@aluno.ProgressoPEI" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold small">@aluno.ProgressoPEI%</span>
+                                <button class="btn btn-outline-secondary btn-sm px-3">
+                                    <i class="bi bi-file-earmark-text me-1"></i> Ver PEI
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private List<AlunoInclusivo> alunos = new()
+    {
+        new AlunoInclusivo { Nome = "Pedro Henrique Santos", Turma = "2º Ano B", Diagnostico = "TEA — Autismo", AEEAtivo = true, LaudoEntregue = true, ProfissionalApoio = "Carla Mendes", ProgressoPEI = 75, Icone = "bi-brain" },
+        new AlunoInclusivo { Nome = "Lucas Gabriel Costa", Turma = "3º Ano A", Diagnostico = "Baixa Visão", AEEAtivo = true, LaudoEntregue = true, ProfissionalApoio = "Roberto Nascimento", ProgressoPEI = 90, Icone = "bi-eye" },
+        new AlunoInclusivo { Nome = "Isabella Rodrigues", Turma = "Pré I", Diagnostico = "TDAH", AEEAtivo = false, LaudoEntregue = false, ProgressoPEI = 40, Icone = "bi-lightning-charge" },
+        new AlunoInclusivo { Nome = "Valentina Martins", Turma = "2º Ano A", Diagnostico = "Deficiência Auditiva", AEEAtivo = true, LaudoEntregue = true, ProfissionalApoio = "Luciana Freitas", ProgressoPEI = 85, Icone = "bi-ear" },
+        new AlunoInclusivo { Nome = "Arthur Gomes", Turma = "1º Ano A", Diagnostico = "Síndrome de Down", AEEAtivo = true, LaudoEntregue = true, ProfissionalApoio = "Marcos Oliveira", ProgressoPEI = 60, Icone = "bi-heart" }
+    };
+
+    public class AlunoInclusivo
+    {
+        public string Nome { get; set; }
+        public string Turma { get; set; }
+        public string Diagnostico { get; set; }
+        public bool AEEAtivo { get; set; }
+        public bool LaudoEntregue { get; set; }
+        public string ProfissionalApoio { get; set; }
+        public int ProgressoPEI { get; set; }
+        public string Icone { get; set; }
+    }
+}

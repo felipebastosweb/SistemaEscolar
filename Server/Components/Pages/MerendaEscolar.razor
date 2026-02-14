@@ -1,0 +1,195 @@
+﻿@page "/merenda"
+
+<style>
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Estilo dos Cards de Resumo */
+    .summary-card {
+        padding: 1rem;
+        border-radius: 12px;
+        border: 1px solid rgba(0,0,0,0.1);
+        background-color: #fff;
+    }
+
+    /* Estilo das Abas (Tabs) */
+    .nav-pills-custom {
+        background-color: #e9ecef;
+        padding: 4px;
+        border-radius: 8px;
+        display: grid;
+        grid-template-cols: repeat(5, 1fr);
+        gap: 4px;
+    }
+
+    .nav-link-custom {
+        border: none;
+        background: none;
+        color: #6c757d;
+        font-size: 0.75rem;
+        font-weight: 500;
+        padding: 8px;
+        border-radius: 6px;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .nav-link-custom.active {
+            background-color: #fff;
+            color: #000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .nav-link-custom:hover:not(.active) {
+            background-color: rgba(255,255,255,0.5);
+        }
+</style>
+
+<div class="container py-4">
+    <div class="mb-4 animate-fade-in">
+        <h1 class="h3 fw-bold mb-1">Merenda Escolar</h1>
+        <p class="text-muted">Gestão de cardápio, estoque, receitas e consumo dos alunos</p>
+    </div>
+
+    <div class="row g-3 mb-4 animate-fade-in">
+        <div class="col-6 col-md-3">
+            <div class="summary-card border-success border-opacity-25" style="background-color: rgba(25, 135, 84, 0.03);">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <i class="bi bi-egg-fried text-success"></i>
+                    <small class="text-muted">Receitas</small>
+                </div>
+                <h4 class="fw-bold mb-0">5</h4>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="summary-card border-info border-opacity-25" style="background-color: rgba(13, 110, 253, 0.03);">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <i class="bi bi-box-seam text-info"></i>
+                    <small class="text-muted">Itens em estoque</small>
+                </div>
+                <h4 class="fw-bold mb-0">8</h4>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="summary-card border-warning border-opacity-25" style="background-color: rgba(255, 193, 7, 0.03);">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <i class="bi bi-exclamation-triangle text-warning"></i>
+                    <small class="text-muted">Estoque em alerta</small>
+                </div>
+                <h4 class="fw-bold mb-0">3</h4>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="summary-card border-primary border-opacity-25" style="background-color: rgba(13, 110, 253, 0.03);">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <i class="bi bi-apple text-primary"></i>
+                    <small class="text-muted">Média consumo</small>
+                </div>
+                <h4 class="fw-bold mb-0">93%</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-pills-custom mb-3 animate-fade-in">
+        <button class="nav-link-custom @(activeTab == "cardapio" ? "active" : "")" @onclick='() => SetTab("cardapio")'>
+            <i class="bi bi-clipboard-check me-1"></i> Cardápio
+        </button>
+        <button class="nav-link-custom @(activeTab == "receitas" ? "active" : "")" @onclick='() => SetTab("receitas")'>
+            <i class="bi bi-funnel me-1"></i> Receitas
+        </button>
+        <button class="nav-link-custom @(activeTab == "estoque" ? "active" : "")" @onclick='() => SetTab("estoque")'>
+            <i class="bi bi-archive me-1"></i> Estoque
+        </button>
+        <button class="nav-link-custom @(activeTab == "insumos" ? "active" : "")" @onclick='() => SetTab("insumos")'>
+            <i class="bi bi-cart3 me-1"></i> Insumos
+        </button>
+        <button class="nav-link-custom @(activeTab == "consumo" ? "active" : "")" @onclick='() => SetTab("consumo")'>
+            <i class="bi bi-graph-down-arrow me-1"></i> Consumo
+        </button>
+    </div>
+
+    <div class="tab-content animate-fade-in">
+        @if (activeTab == "cardapio")
+        {
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white p-4 border-0 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="fw-bold mb-0">Cardápio da Semana</h5>
+                        <small class="text-muted">Semana de 10/02/2025 a 14/02/2025</small>
+                    </div>
+                    <button class="btn btn-primary btn-sm px-3">
+                        <i class="bi bi-pencil-square me-1"></i> Editar Cardápio
+                    </button>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4">Dia</th>
+                                    <th>Café da Manhã</th>
+                                    <th>Almoço</th>
+                                    <th>Lanche da Tarde</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in cardapioSemanal)
+                                {
+                                    <tr>
+                                        <td class="ps-4 fw-bold">@item.Dia</td>
+                                        <td>@item.Cafe</td>
+                                        <td>@item.Almoco</td>
+                                        <td>@item.Lanche</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="card border-0 shadow-sm p-5 text-center">
+                <i class="bi bi-cone-striped fs-1 text-muted mb-3"></i>
+                <h5 class="text-muted">Módulo de @activeTab em desenvolvimento</h5>
+                <p class="small text-muted">A tela de gerenciamento de @activeTab será exibida aqui.</p>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private string activeTab = "cardapio";
+
+    private void SetTab(string tabName)
+    {
+        activeTab = tabName;
+    }
+
+    private List<MenuEntry> cardapioSemanal = new()
+    {
+        new("Segunda", "Mingau de aveia com frutas", "Arroz, feijão e frango desfiado", "Vitamina de banana"),
+        new("Terça", "Pão com manteiga e leite", "Sopa de legumes com macarrão", "Bolo de cenoura"),
+        new("Quarta", "Vitamina de banana com aveia", "Arroz, feijão e carne moída", "Biscoito e suco"),
+        new("Quinta", "Mingau de aveia com frutas", "Macarrão ao molho com salada", "Fruta da estação"),
+        new("Sexta", "Pão integral com queijo", "Arroz, feijão e peixe assado", "Bolo de cenoura")
+    };
+
+    public record MenuEntry(string Dia, string Cafe, string Almoco, string Lanche);
+}
