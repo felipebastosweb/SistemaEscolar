@@ -16,18 +16,23 @@ public class AtividadeDoNegocio : AuditedModel
 // Empresa MxN Cargo
 // Empresa MxN AtividadeDoNegocio
 // Empresa herda PessoaJuridica
-public partial class Empresa
+public partial class Empresa : BaseModel
 {
-    public Guid Id { get; set; }
     public string RazaoSocial { get; set; } = string.Empty;
     public string NomeFantasia { get; set; } = string.Empty;
     public string Cnpj { get; set; } = string.Empty;
-    public string Telefone { get; set; } = string.Empty;
-    public string Email { get; set; } = string.Empty;
-    public string Fax { get; set; } = string.Empty;
     public DateTime? DataDeAbertura { get; set; }
     public DateTime? DataDeEncerramento { get; set; }
-    public virtual ICollection<EmpresaAtividade> EmpresaAtividades { get; set; } = [];
+    public Guid EnderecoId { get; set; }
+    [ForeignKey("EnderecoId")]
+    public Endereco Endereco { get; set; } = null!;
+}
+
+public partial class Endereco
+{
+    public Guid? EmpresaId { get; set; }
+    [ForeignKey("EmpresaId")]
+    public Empresa? Empresa { get; set; }
 }
 
 // Atividades do Negócio (CNAES)
@@ -35,7 +40,7 @@ public partial class Empresa
 public class EmpresaAtividade
 {
     public Guid Id { get; set; }
-    public int EmpresaId { get; set; }
+    public Guid EmpresaId { get; set; }
     [ForeignKey(nameof(EmpresaId))]
     public virtual Empresa Empresa { get; set; } = null!;
     public int AtividadeDoNegocioId { get; set; }

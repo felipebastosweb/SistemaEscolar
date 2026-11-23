@@ -1,0 +1,52 @@
+@page "/empresas"
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using Microsoft.EntityFrameworkCore
+@using Server.Data
+@using Server.Data
+@implements IAsyncDisposable
+@inject IDbContextFactory<Server.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<p>
+    <a href="empresas/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.Empresa">
+    <PropertyColumn Property="empresa => empresa.Compras" />
+    <PropertyColumn Property="empresa => empresa.Telefone1" />
+    <PropertyColumn Property="empresa => empresa.Telefone2" />
+    <PropertyColumn Property="empresa => empresa.Email" />
+    <PropertyColumn Property="empresa => empresa.Fax" />
+    <PropertyColumn Property="empresa => empresa.RazaoSocial" />
+    <PropertyColumn Property="empresa => empresa.NomeFantasia" />
+    <PropertyColumn Property="empresa => empresa.Cnpj" />
+    <PropertyColumn Property="empresa => empresa.DataDeAbertura" />
+    <PropertyColumn Property="empresa => empresa.DataDeEncerramento" />
+    <PropertyColumn Property="empresa => empresa.EnderecoId" />
+    <PropertyColumn Property="empresa => empresa.Endereco" />
+    <PropertyColumn Property="empresa => empresa.CodigoInep" />
+    <PropertyColumn Property="empresa => empresa.Gestor" />
+    <PropertyColumn Property="empresa => empresa.AnosLetivos" />
+    <PropertyColumn Property="empresa => empresa.Vendas" />
+
+    <TemplateColumn Context="empresa">
+        <a href="@($"empresas/edit?id={empresa.Id}")">Edit</a> |
+        <a href="@($"empresas/details?id={empresa.Id}")">Details</a> |
+        <a href="@($"empresas/delete?id={empresa.Id}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private ApplicationDbContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}

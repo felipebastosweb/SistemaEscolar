@@ -1,0 +1,41 @@
+﻿@using Server.Data
+
+<EditForm Model="Empresa" class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label small fw-bold">Razão Social</label>
+        <InputText @bind-Value="Empresa.RazaoSocial" class="form-control" />
+    </div>
+    <div class="col-md-6">
+        <label class="form-label small fw-bold">Nome Fantasia</label>
+        <InputText @bind-Value="Empresa.NomeFantasia" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label small fw-bold">Cnpj</label>
+        <InputText @bind-Value="Empresa.Cnpj" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label small fw-bold">Código INEP</label>
+        <InputText @bind-Value="Empresa.CodigoInep" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <button type="button" class="btn btn-primary">Salvar Escola</button>
+    </div>
+</EditForm>
+
+@code {
+
+    [SupplyParameterFromForm]
+    public Empresa Empresa { get; set; } = null!;
+
+    protected override void OnInitialized()
+    {
+        Empresa = new Empresa
+        {
+            Id = Guid.CreateVersion7(),
+            RazaoSocial = "Escola Municipal Padrão",
+            NomeFantasia = "Escola Municipal Padrão",
+            CodigoInep = "12345678",
+            Cnpj = "12345678"
+        };
+    }
+}

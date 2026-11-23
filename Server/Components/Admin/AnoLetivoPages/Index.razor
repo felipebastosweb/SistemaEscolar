@@ -1,0 +1,49 @@
+@page "/anoletivos"
+
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using Microsoft.EntityFrameworkCore
+@using Server.Data
+
+@implements IAsyncDisposable
+
+@inject IDbContextFactory<Server.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<p>
+    <a href="anoletivos/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.AnoLetivo">
+    <PropertyColumn Property="anoletivo => anoletivo.Ano" />
+    <PropertyColumn Property="anoletivo => anoletivo.Nome" />
+    <PropertyColumn Property="anoletivo => anoletivo.DataDeInicio" />
+    <PropertyColumn Property="anoletivo => anoletivo.DataDeEncerramento" />
+    <PropertyColumn Property="anoletivo => anoletivo.EmpresaId" />
+    <PropertyColumn Property="anoletivo => anoletivo.Empresa" />
+    <PropertyColumn Property="anoletivo => anoletivo.Segmentos" />
+    <PropertyColumn Property="anoletivo => anoletivo.AutorId" />
+    <PropertyColumn Property="anoletivo => anoletivo.CreatedAt" />
+    <PropertyColumn Property="anoletivo => anoletivo.UpdatedAt" />
+    <PropertyColumn Property="anoletivo => anoletivo.ArquivedAt" />
+
+    <TemplateColumn Context="anoletivo">
+        <a href="@($"anoletivos/edit?id={anoletivo.Id}")">Edit</a> |
+        <a href="@($"anoletivos/details?id={anoletivo.Id}")">Details</a> |
+        <a href="@($"anoletivos/delete?id={anoletivo.Id}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private ApplicationDbContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}

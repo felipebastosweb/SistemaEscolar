@@ -21,17 +21,14 @@ public class Regiao : BaseModel
     public string Codigo { get; set; } = string.Empty;
     public TipoRegiao Tipo { get; set; } // Identifica o nível atual
     // O ID do pai (nulo se for uma região raiz)
-    public int? RegiaoPaiId { get; set; }
+    public Guid? RegiaoPaiId { get; set; }
     public virtual Regiao? RegiaoPai { get; set; }
-    // As filhas
-    public virtual ICollection<Regiao> SubRegioes { get; set; } = [];
-    public virtual ICollection<Endereco> Enderecos { get; set; } = [];
 }
 
 [Index("Cep", Name = "Cep_Index")]
 public partial class Endereco : AuditedModel
 {
-    public int RegiaoId { get; set; }
+    public Guid RegiaoId { get; set; }
     [ForeignKey("RegiaoId")]
     public Regiao Regiao { get; set; } = null!;
     public string Logradouro { get; set; } = string.Empty;

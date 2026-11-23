@@ -1,0 +1,170 @@
+@page "/empresas/edit"
+@using Microsoft.EntityFrameworkCore
+@implements IDisposable
+@using Server.Data
+@inject IDbContextFactory<Server.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+@inject PersistentComponentState ApplicationState
+
+<PageTitle>Edit</PageTitle>
+
+<h1>Edit</h1>
+
+<h2>Empresa</h2>
+<hr />
+@if (Empresa is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="Empresa" OnValidSubmit="UpdateEmpresa" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert"/>
+                <input type="hidden" name="Empresa.Id" value="@Empresa.Id" />
+                <div class="mb-3">
+                    <label for="telefone1" class="form-label">Telefone1:</label>
+                    <InputText id="telefone1" @bind-Value="Empresa.Telefone1" class="form-control" />
+                    <ValidationMessage For="() => Empresa.Telefone1" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="telefone2" class="form-label">Telefone2:</label>
+                    <InputText id="telefone2" @bind-Value="Empresa.Telefone2" class="form-control" />
+                    <ValidationMessage For="() => Empresa.Telefone2" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email:</label>
+                    <InputText id="email" @bind-Value="Empresa.Email" class="form-control" />
+                    <ValidationMessage For="() => Empresa.Email" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="fax" class="form-label">Fax:</label>
+                    <InputText id="fax" @bind-Value="Empresa.Fax" class="form-control" />
+                    <ValidationMessage For="() => Empresa.Fax" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="razaosocial" class="form-label">RazaoSocial:</label>
+                    <InputText id="razaosocial" @bind-Value="Empresa.RazaoSocial" class="form-control" />
+                    <ValidationMessage For="() => Empresa.RazaoSocial" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="nomefantasia" class="form-label">NomeFantasia:</label>
+                    <InputText id="nomefantasia" @bind-Value="Empresa.NomeFantasia" class="form-control" />
+                    <ValidationMessage For="() => Empresa.NomeFantasia" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="cnpj" class="form-label">Cnpj:</label>
+                    <InputText id="cnpj" @bind-Value="Empresa.Cnpj" class="form-control" />
+                    <ValidationMessage For="() => Empresa.Cnpj" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="datadeabertura" class="form-label">DataDeAbertura:</label>
+                    <InputDate id="datadeabertura" @bind-Value="Empresa.DataDeAbertura" class="form-control" />
+                    <ValidationMessage For="() => Empresa.DataDeAbertura" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="datadeencerramento" class="form-label">DataDeEncerramento:</label>
+                    <InputDate id="datadeencerramento" @bind-Value="Empresa.DataDeEncerramento" class="form-control" />
+                    <ValidationMessage For="() => Empresa.DataDeEncerramento" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="enderecoid" class="form-label">EnderecoId:</label>
+                    <InputSelect id="enderecoid" @bind-Value="Empresa.EnderecoId" class="form-select">
+                    <option value="">Select an address</option>
+                    </InputSelect>
+                    <ValidationMessage For="() => Empresa.EnderecoId" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="codigoinep" class="form-label">CodigoInep:</label>
+                    <InputText id="codigoinep" @bind-Value="Empresa.CodigoInep" class="form-control" />
+                    <ValidationMessage For="() => Empresa.CodigoInep" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/empresas">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private System.Guid Id { get; set; }
+
+    [SupplyParameterFromForm]
+    private Empresa? Empresa { get; set; }
+
+    private PersistingComponentStateSubscription? persistingSubscription;
+
+    protected override async Task OnInitializedAsync()
+    {
+        persistingSubscription ??= ApplicationState.RegisterOnPersisting(PersistData);
+
+        if (Empresa is null)
+        {
+            if (!ApplicationState.TryTakeFromJson<Empresa>(nameof(Empresa), out var restoredEmpresa))
+            {
+                using var context = DbFactory.CreateDbContext();
+                Empresa = await context.Empresa.FirstOrDefaultAsync(m => m.Id == Id);
+            }
+            else
+            {
+                Empresa = restoredEmpresa;
+            }
+        }
+
+        if (Empresa is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+            return;
+        }
+    }
+
+    private Task PersistData()
+    {
+        if (Empresa is not null)
+        {
+            ApplicationState.PersistAsJson(nameof(Empresa), Empresa);
+        }
+
+        return Task.CompletedTask;
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateEmpresa()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Attach(Empresa!).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!EmpresaExists(Empresa!.Id))
+            {
+                NavigationManager.NavigateTo("notfound");
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/empresas");
+    }
+
+    private bool EmpresaExists(System.Guid id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        return context.Empresa.Any(e => e.Id == id);
+    }
+
+    public void Dispose() => persistingSubscription?.Dispose();
+}

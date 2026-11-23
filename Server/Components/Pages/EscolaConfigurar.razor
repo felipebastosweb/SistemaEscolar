@@ -1,0 +1,84 @@
+﻿@page "/configuracoes"
+
+
+@using Server.Components.Configuracoes
+
+@using Microsoft.EntityFrameworkCore
+@using Server.Data
+@inject IDbContextFactory<Server.Data.ApplicationDbContext> DbFactory
+
+<div class="container animate-fade-in" style="background-color: #f8f9fa;">
+    <div class="mb-4">
+        <h2 class="fw-bold">Configurações</h2>
+        <p class="text-muted">Dados da instituição e preferências do sistema</p>
+    </div>
+
+    <div class="card shadow-sm mb-4 border-0 rounded-3">
+        <div class="card-body p-4">
+            <h5 class="card-title mb-4 d-flex align-items-center gap-2 text-primary fw-bold">
+                <i class="bi bi-building"></i> Dados da Instituição
+            </h5>
+
+            <EscolaCadastrarForm Empresa="@Empresa" />
+
+            <fieldset class="row">
+                <legend class="col-form-label col-sm-2 pt-0 small fw-bold">Endereço</legend>
+                <EscolaEnderecoCadastrar Empresa="@Empresa" Endereco="@Endereco" />
+            </fieldset>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-4">
+            <h5 class="card-title mb-4 d-flex align-items-center gap-2 text-primary fw-bold">
+                <i class="bi bi-database"></i> Integrações
+            </h5>
+
+            <div class="vstack gap-3">
+                <div class="d-flex align-items-center justify-content-between p-3 bg-light rounded-3 border">
+                    <div>
+                        <p class="mb-0 fw-bold small">EducaCenso</p>
+                        <small class="text-muted">Exportação de dados para o Censo Escolar</small>
+                    </div>
+                    <button class="btn btn-outline-secondary btn-sm px-3">Configurar</button>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between p-3 bg-light rounded-3 border">
+                    <div>
+                        <p class="mb-0 fw-bold small">Sistema Presença</p>
+                        <small class="text-muted">Integração com o programa de frequência do MEC</small>
+                    </div>
+                    <button class="btn btn-outline-secondary btn-sm px-3">Configurar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code
+{
+    public Empresa Empresa { get; set; } = null!;
+
+    public Endereco Endereco { get; set; } = null!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+
+        // Localiza a empresa cadastrada no banco de dados
+
+        using var context = DbFactory.CreateDbContext();
+        Empresa empresa = await context.Empresa.Include(e => e.Endereco).FirstOrDefaultAsync();
+        if (empresa != null)
+        {
+            Empresa = empresa;
+            Endereco = empresa.Endereco;
+        }
+        else
+        {
+            Empresa = new Empresa();
+            Endereco = new Endereco();
+        }
+
+    }
+}

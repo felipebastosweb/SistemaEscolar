@@ -1,0 +1,62 @@
+﻿@using Server.Data
+
+<EditForm Model="@Endereco" class="row g-3">
+    <div class="col-md-10">
+        <label class="form-label small fw-bold">Endereço</label>
+        <input type="text" class="form-control" value="Rua das Flores">
+    </div>
+    <div class="col-md-2">
+        <label class="form-label small fw-bold">Nº</label>
+        <input type="text" class="form-control" value="123">
+    </div>
+    <div class="col-md-10">
+        <label class="form-label small fw-bold">Complemento</label>
+        <input type="text" class="form-control" value="Rua das Flores">
+    </div>
+    <div class="col-md-2">
+        <label class="form-label small fw-bold">País</label>
+        <InputSelect @bind-Value="Nacao.Id" class="form-select">
+            <option value="@Nacao.Id">@Nacao.Nome</option>
+        </InputSelect>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label small fw-bold">Uf</label>
+        <InputSelect @bind-Value="Uf.Id" class="form-select">
+            <option value="@Uf.Id">@Uf.Nome</option>
+        </InputSelect>
+    </div>
+    <div class="col-md-8">
+        <label class="form-label small fw-bold">Cidade</label>
+        <InputSelect @bind-Value="Cidade.Id" class="form-select">
+            <option value="@Cidade.Id">@Cidade.Nome</option>
+        </InputSelect>
+    </div>
+</EditForm>
+
+@code {
+    [SupplyParameterFromForm]
+    public Empresa Empresa { get; set; } = null!;
+
+    [SupplyParameterFromForm]
+    public Endereco Endereco { get; set; } = null!;
+
+    public Regiao Nacao { get; set; } = null!;
+    public Regiao Uf { get; set; } = null!;
+    public Regiao Cidade { get; set; } = null!;
+
+    protected override void OnInitialized()
+    {
+        // Simulação de carregamento de dados
+        Endereco = new Endereco
+        {
+            Id = Guid.CreateVersion7(),
+            Logradouro = "Rua das Flores",
+            Numero = "123",
+            Complemento = "Próximo ao parque",
+        };
+
+        Nacao = new Regiao { Id = Guid.CreateVersion7(), Nome = "Brasil" };
+        Uf = new Regiao { Id = Guid.CreateVersion7(), Nome = "BA" };
+        Cidade = new Regiao { Id = Guid.CreateVersion7(), Nome = "Salvador" };
+    }
+}

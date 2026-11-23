@@ -1,0 +1,66 @@
+@page "/anoletivos/details"
+@using Microsoft.EntityFrameworkCore
+@using Server.Data
+@inject IDbContextFactory<Server.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Details</PageTitle>
+
+<h1>Details</h1>
+
+<div>
+    <h2>AnoLetivo</h2>
+    <hr />
+    @if (anoletivo is null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else {
+        <dl class="row">
+            <dt class="col-sm-2">Ano</dt>
+            <dd class="col-sm-10">@anoletivo.Ano</dd>
+            <dt class="col-sm-2">Nome</dt>
+            <dd class="col-sm-10">@anoletivo.Nome</dd>
+            <dt class="col-sm-2">DataDeInicio</dt>
+            <dd class="col-sm-10">@anoletivo.DataDeInicio</dd>
+            <dt class="col-sm-2">DataDeEncerramento</dt>
+            <dd class="col-sm-10">@anoletivo.DataDeEncerramento</dd>
+            <dt class="col-sm-2">EmpresaId</dt>
+            <dd class="col-sm-10">@anoletivo.EmpresaId</dd>
+            <dt class="col-sm-2">Empresa</dt>
+            <dd class="col-sm-10">@anoletivo.Empresa</dd>
+            <dt class="col-sm-2">Segmentos</dt>
+            <dd class="col-sm-10">@anoletivo.Segmentos</dd>
+            <dt class="col-sm-2">AutorId</dt>
+            <dd class="col-sm-10">@anoletivo.AutorId</dd>
+            <dt class="col-sm-2">CreatedAt</dt>
+            <dd class="col-sm-10">@anoletivo.CreatedAt</dd>
+            <dt class="col-sm-2">UpdatedAt</dt>
+            <dd class="col-sm-10">@anoletivo.UpdatedAt</dd>
+            <dt class="col-sm-2">ArquivedAt</dt>
+            <dd class="col-sm-10">@anoletivo.ArquivedAt</dd>
+        </dl>
+        <div>
+            <a href="@($"/anoletivos/edit?id={anoletivo.Id}")">Edit</a> |
+            <a href="@($"/anoletivos")">Back to List</a>
+        </div>
+    }
+</div>
+
+@code {
+    private AnoLetivo? anoletivo;
+
+    [SupplyParameterFromQuery]
+    private System.Guid Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        anoletivo = await context.AnoLetivo.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (anoletivo is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+        }
+    }
+}
